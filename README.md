@@ -47,20 +47,23 @@ Verify outputs on LEDs/scope.
 # Verilog Program (mux4to1.v)
 ```
 `timescale 1ns / 1ps
-module mux4to1 (
-    input  wire i0,
-    input  wire i1,
-    input  wire i2,
-    input  wire i3,
-    input  wire [1:0] sel,
-    output wire y
+module mux4to1_behavioral (
+    input I0, I1, I2, I3,
+    input S1, S0,
+    output reg Y
 );
-    //
---
---
---
 
-   endmodule
+always @(*) begin
+    case ({S1, S0})
+        2'b00: Y = I0;
+        2'b01: Y = I1;
+        2'b10: Y = I2;
+        2'b11: Y = I3;
+        default: Y = 1'b0;
+    endcase
+end
+
+endmodule
 ```
 # Constraint file for Seven-Segment Display
 ```
